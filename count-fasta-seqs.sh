@@ -1,5 +1,5 @@
 #!/bin/sh
-
+# Authors: Laisha Noyes
 # How this script should behave:
 #
 # INPUT:   Paths to one or more fasta sequence files
@@ -63,7 +63,7 @@
 # files that were 'given to' this script. The variable "$@" will be very useful
 # for this. Let's take a look at what it gives us:
 
-echo "$@"
+
 
 # How are you going to work with each file path?
 # HINT: for loop (remember "for do done"?)
@@ -93,4 +93,38 @@ echo "$@"
 # Good luck!
 #
 # ADD YOUR CODE BELOW:
+
+total=0
+
+for file in "$@"
+do
+    # Count sequences (lines starting with ">")
+    count=$(grep -c "^>" "$file")
+
+    # Print count and filename only
+    echo "$count $(basename "$file")"
+
+    # Add to running total
+    total=$(expr $total + $count)
+done
+
+# Print grand total
+echo "$total"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
